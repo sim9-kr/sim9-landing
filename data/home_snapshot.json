@@ -1,0 +1,25 @@
+{
+  "generated_at": "2026-12-04T06:49:47.372220+00:00",
+  "fx_rate": 1319.7,
+  "fx_date": "2026-12-04",
+  "total_count": 10322,
+  "popular": [
+    {"country_code": "JP", "country_ko": "일본", "provider": "airalo", "plan_name": "500 MB - 7 days", "data_gb": 0.49, "is_unlimited": false, "validity_days": 7, "price_usd": 2.0},
+    {"country_code": "TH", "country_ko": "태국", "provider": "esimgo", "plan_name": "eSIM, Unlimited Plus, 30 Days, Thailand, V2", "data_gb": null, "is_unlimited": true, "validity_days": 30, "price_usd": 1.44},
+    {"country_code": "VN", "country_ko": "베트남", "provider": "esimgo", "plan_name": "eSIM, Unlimited Plus, 30 Days, VietNam, V2", "data_gb": null, "is_unlimited": true, "validity_days": 30, "price_usd": 1.01}
+  ],
+  "destinations": [
+    {"country_code": "JP", "country_ko": "일본", "country_en": "Japan", "count": 80, "lowest_price_usd": 2.0},
+    {"country_code": "KR", "country_ko": "한국", "country_en": "Korea", "count": 74, "lowest_price_usd": 1.03},
+    {"country_code": "TH", "country_ko": "태국", "country_en": "Thailand", "count": 75, "lowest_price_usd": 1.44},
+    {"country_code": "VN", "country_ko": "베트남", "country_en": "Vietnam", "count": 72, "lowest_price_usd": 1.01},
+    {"country_code": "US", "country_ko": "미국", "country_en": "United States", "count": 94, "lowest_price_usd": 1.29},
+    {"country_code": "CA", "country_ko": "캐나다", "country_en": "Canada", "count": 80, "lowest_price_usd": 1.13},
+    {"country_code": "AU", "country_ko": "호주", "country_en": "Australia", "count": 78, "lowest_price_usd": 1.66},
+    {"country_code": "GB", "country_ko": "영국", "country_en": "United Kingdom", "count": 73, "lowest_price_usd": 1.36},
+    {"country_code": "SG", "country_ko": "싱가포르", "country_en": "Singapore", "count": 72, "lowest_price_usd": 2.05},
+    {"country_code": "CN", "country_ko": "중국", "country_en": "China", "count": 70, "lowest_price_usd": 1.04},
+    {"country_code": "MY", "country_ko": "말레이시아", "country_en": "Malaysia", "count": 74, "lowest_price_usd": 1.01},
+    {"country_code": "ID", "country_ko": "인도네시아", "country_en": "Indonesia", "count": 73, "lowest_price_usd": 1.1}
+  ]
+}
