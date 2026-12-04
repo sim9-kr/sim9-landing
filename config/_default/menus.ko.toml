@@ -27,3 +27,8 @@
   name = "문의하기"
   url = "mailto:sim9.kr@gmail.com"
   weight = 60
+
+[[main]]
+  name = "일본 마운자로 가격비교"
+  url = "https://jaro.sim9.kr/"
+  weight = 70
