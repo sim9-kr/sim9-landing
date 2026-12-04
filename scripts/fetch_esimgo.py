@@ -77,7 +77,7 @@ def normalize(bundle: dict) -> dict:
     is_unlimited = bundle.get("unlimited", False)
     data_gb = None
     if data_amount and not is_unlimited:
-        data_gb = round(data_amount / 1024, 2)
+        data_gb = round(data_amount / 1000, 2)
 
     price = bundle.get("price", 0)
     price_usd = round(price / 100, 2) if price > 100 else float(price)
@@ -97,7 +97,7 @@ def normalize(bundle: dict) -> dict:
         "validity_days": bundle.get("duration"),
         "price_usd":     price_usd,
         "net_price_usd": price_usd,
-        "affiliate_url": "https://esim-go.com",
+        "affiliate_url": "https://shop.sim9.kr",
         "updated_at":    datetime.now(timezone.utc).isoformat(),
     }
 

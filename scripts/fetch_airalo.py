@@ -115,7 +115,7 @@ def extract_plans(countries: list) -> list:
                     "validity_days": pkg.get("day"),
                     "price_usd":     float(pkg.get("price", 0)),
                     "net_price_usd": float(pkg.get("net_price", 0)),
-                    "affiliate_url": f"https://www.airalo.com/package/{plan_id}",
+                    "affiliate_url": f"https://www.airalo.com/{country_slug}-esim/{plan_id}",
                     "updated_at":    datetime.now(timezone.utc).isoformat(),
                 })
 
