@@ -49,7 +49,7 @@ a{color:var(--accent)}
 
 /* ── 사이트 내비 (다른 페이지와 동일 링크) ─────── */
 .sitenav{position:sticky; top:0; z-index:70; background:rgba(255,255,255,.92); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); border-bottom:1px solid var(--line)}
-.sitenav-inner{max-width:1160px; margin:0 auto; padding:0 24px; min-height:58px; display:flex; align-items:center; gap:24px}
+.sitenav-inner{width:min(1160px,100% - 32px); margin:0 auto; padding:0 24px; min-height:58px; display:flex; align-items:center; gap:24px}
 .sitenav-logo{font-size:19px; font-weight:800; letter-spacing:.02em; color:var(--ink)}
 .sitenav-logo img{display:block; height:26px; width:auto}
 .sitenav-logo span{color:var(--accent)}
@@ -59,7 +59,7 @@ a{color:var(--accent)}
 
 /* ── 헤더 ─────────────────────────────── */
 .topbar{background:#fff; border-bottom:1px solid var(--line); color:var(--ink)}
-.topbar-inner{max-width:1160px; margin:0 auto; padding:28px 24px 24px}
+.topbar-inner{width:min(1160px,100% - 32px); margin:0 auto; padding:28px 24px 24px}
 .topbar-row{display:flex; align-items:center; gap:12px; flex-wrap:wrap}
 .back-btn{
   display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:10px 18px;
@@ -78,7 +78,7 @@ a{color:var(--accent)}
 .fx-pill.fx-fallback .dot{background:var(--faint)}
 
 /* ── 레이아웃 ─────────────────────────── */
-.wrap{max-width:1160px; margin:0 auto; padding:24px 24px 48px; min-width:0}
+.wrap{width:min(1160px,100% - 32px); margin:0 auto; padding:24px 24px 48px; min-width:0}
 body.has-compare-bar .wrap{padding-bottom:120px}
 .card{
   background:var(--card); border:1px solid var(--line2); border-radius:var(--radius);
@@ -202,7 +202,7 @@ body.has-compare-bar .wrap{padding-bottom:120px}
 }
 .compare-bar.show{transform:translateY(0)}
 .compare-bar-inner{
-  max-width:1160px; margin:0 auto; padding:12px 24px;
+  width:min(1160px,100% - 32px); margin:0 auto; padding:12px 24px;
   display:flex; align-items:center; gap:12px; flex-wrap:wrap;
 }
 .compare-bar-inner .sel-info{font-size:14px; font-weight:700}
