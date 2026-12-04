@@ -1,0 +1,30 @@
+{{/* SIM9 커스텀 푸터 — 모든 페이지에 하나만 렌더링 (Blowfish 기본 푸터 대체).
+     홈페이지 본문에 있던 커스텀 푸터는 제거됨. 상대 링크 #how/#faq는 /#how, /#faq 절대 경로로 변경. */}}
+<style>
+.sim9-footer{margin-top:40px;border-top:1px solid #e4ddd0;padding:28px 0 8px;font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#1d1a16}
+.sim9-footer-top{display:flex;flex-direction:column;gap:16px;margin-bottom:20px}
+.sim9-footer-logo{font-size:20px;font-weight:800;letter-spacing:1px;color:#1d1a16;text-decoration:none}
+.sim9-footer-logo span{color:#a9341f}
+.sim9-footer-links{display:flex;flex-wrap:wrap;gap:8px 20px}
+.sim9-footer-links a{font-size:14px;color:#57524a;font-weight:600;text-decoration:none}
+.sim9-footer-links a:hover{color:#a9341f}
+.sim9-footer-bottom{font-size:12px;color:#8d8577;line-height:1.7}
+.sim9-footer-bottom .s9-fx-note{margin-top:6px}
+@media (min-width:640px){.sim9-footer-top{flex-direction:row;justify-content:space-between;align-items:center}}
+</style>
+<footer id="site-footer" class="sim9-footer">
+  <div class="sim9-footer-top">
+    <a class="sim9-footer-logo" href="/">SIM<span>9</span></a>
+    <nav class="sim9-footer-links" aria-label="푸터">
+      <a href="/compare/">가격비교</a>
+      <a href="/#how">이용방법</a>
+      <a href="/#faq">도움말</a>
+      <a href="mailto:sim9.kr@gmail.com">문의하기</a>
+    </nav>
+  </div>
+  <div class="sim9-footer-bottom">
+    <div>© 2026 SIM9</div>
+    {{ if .IsHome }}<div class="s9-fx-note" id="s9-fx-note">환율 정보를 불러오는 중…</div>{{ end }}
+    <div>표시 가격은 제공업체 가격을 원화로 환산한 참고 금액이며, 실제 결제 금액은 제공업체에서 확인해주세요.</div>
+  </div>
+</footer>
