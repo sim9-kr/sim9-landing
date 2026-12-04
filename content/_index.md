@@ -17,6 +17,7 @@ cascade:
 
 /* ---------- Hero: asymmetric editorial ---------- */
 .s9-hero { display: grid; grid-template-columns: 1fr; background: #fff; border: 1px solid #d3c9b6; border-radius: 14px; overflow: hidden; margin-bottom: 8px; }
+.s9-hero > * { min-width: 0; }
 .s9-hero-copy { padding: 40px 22px 36px; }
 .s9-hero-copy > * { animation: s9rise .6s ease both; }
 .s9-hero-copy > *:nth-child(2) { animation-delay: .06s; }
@@ -175,6 +176,14 @@ cascade:
 .s9-buddy-btn:hover { background: #8c2a18; }
 .s9-buddy-note { display: block; margin-top: 12px; font-size: 12px; color: #8d8577; }
 
+@media (max-width: 639px) {
+  /* 모바일 래퍼 여백: .s9를 좌우 16px씩 안쪽으로 제한해 히어로 카드·요금제 행·목적지 카드·
+     Buddy 카드가 화면 가장자리에 닿지 않게 한다. 640px 이상은 기존 레이아웃 그대로.
+     (테마 body 패딩과 별개로 동작하므로, 테마 래퍼 패딩이 없어도 최소 16px이 보장된다.) */
+  .s9 { width: min(1024px, 100% - 32px); }
+  /* 좁은 화면에서 플로팅 카드가 히어로 사진 오른쪽 가장자리에 닿지 않게 상한을 둔다. */
+  .s9-float-a, .s9-float-b { max-width: calc(100% - 28px); }
+}
 @media (min-width: 640px) {
   .s9-section { padding: 56px 0 8px; }
   .s9-section-head h2 { font-size: 29px; }
