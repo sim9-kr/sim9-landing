@@ -22,8 +22,10 @@ replyByEmail = false
 
 disableImageOptimization = false
 disableImageOptimizationMD = false
-disableTextInHeader = false
+disableTextInHeader = true
 # backgroundImageWidth = 1200
+
+logo = "images/sim9-logo.svg" # 사용자 제작 로고 (S9 마크 + SIM9, #111111) — 밝은 배경용
 
 # defaultBackgroundImage = "IMAGE.jpg" # used as default for background images
 # defaultFeaturedImage = "IMAGE.jpg" # used as default for featured images in all articles
