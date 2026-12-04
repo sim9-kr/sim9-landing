@@ -1,0 +1,8 @@
+<article class="max-w-full prose dark:prose-invert">
+  {{/* H1 제거: 테마 기본 home/page.html은 .Title을 H1으로 출력해 히어로 H1과 중복됨.
+       페이지 제목은 <title>과 히어로 헤드라인이 담당하므로 본문만 렌더링한다. */}}
+  <section class="w-full">{{ .Content }}</section>
+</article>
+<section>
+  {{ partial "recent-articles/main.html" . }}
+</section>
