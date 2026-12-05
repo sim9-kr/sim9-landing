@@ -3,3 +3,38 @@
   height: 34px;
   width: auto;
 }
+
+/* ---------- SIM9 모바일 간격/레이아웃 (≤768px) ---------- */
+/* 320px대: 테마 body px-6(24px)은 320px 화면에 넓으므로 16px로 줄인다.
+   body 패딩이 유일한 페이지 거터 출처이므로 .s9에는 인셋을 더하지 않는다
+   (2026-12-05 이중 패딩 교훈). */
+@media (max-width: 359px) {
+  body {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+}
+@media (max-width: 768px) {
+  /* 고정 헤더 스페이서: 테마 fixed 레이아웃이 148px 스페이서
+     (themes/blowfish/layouts/partials/header/fixed.html의
+     <div class="min-h-[148px]">)를 넣지만, 모바일 실제 헤더 높이는
+     72px(로고 34px + .main-menu 패딩 16px, min-height 56px)이라
+     헤더 아래 76px의 빈 공간이 생긴다. 스페이서를 96px로 줄여
+     히어로 위 간격을 24px로 맞춘다. 데스크톱은 건드리지 않는다. */
+  div[class="min-h-[148px]"] {
+    min-height: 96px !important;
+  }
+  /* 헤더: 로고/햄버거 주변 여유, 헤더 높이 확보. */
+  .main-menu {
+    padding: 8px 0 !important;
+    min-height: 56px;
+  }
+  /* 헤더 컨트롤(검색·테마 전환·햄버거) 최소 44px 터치 타겟. */
+  #search-button-mobile,
+  #appearance-switcher-mobile,
+  label[for="mobile-menu-toggle"] {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  /* 모바일 메뉴 닫기 버튼도 48px 유지(테마 h-12 w-12 = 48px). */
+}
