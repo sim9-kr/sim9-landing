@@ -219,6 +219,112 @@ cascade:
   .s9-buddy-copy { padding: 40px 36px; display: flex; flex-direction: column; justify-content: center; }
   .s9-buddy h2 { font-size: 29px; }
 }
+@media (max-width: 768px) {
+  /* ---------- Mobile spacing system (tokens shared with JARO) ----------
+     Page gutter comes from the theme body padding (px-6 = 24px; 16px at
+     <=359px via assets/css/custom.css). Do NOT add any inset/width on .s9:
+     that double-padding made the hero 310px wide on 2026-12-05. */
+  .s9 {
+    --mobile-page-gutter: 20px;
+    --mobile-section-spacing: 72px;
+    --mobile-card-padding: 20px;
+    --mobile-component-gap: 16px;
+    --mobile-form-gap: 16px;
+    --mobile-heading-gap: 20px;
+  }
+  /* Korean headings: keep words whole, never strand a single-word line. */
+  .s9 h1, .s9 h2, .s9 h3 { word-break: keep-all; overflow-wrap: break-word; text-wrap: balance; }
+  .s9-hero-sub, .s9-section-head p, .s9-step p, .s9-why-card p { word-break: keep-all; }
+
+  /* Sections: 64-80px gaps, heading -> content 16-24px. */
+  .s9-section { padding: var(--mobile-section-spacing) 0 8px; }
+  .s9-section-head { margin-bottom: var(--mobile-heading-gap); gap: 8px 12px; }
+  .s9-section-head h2 { font-size: 26px; line-height: 1.25; margin-bottom: 8px; }
+  .s9-section-head p { line-height: 1.65; }
+  .s9-section-head .more { display: inline-flex; align-items: center; min-height: 44px; padding: 4px 0; }
+
+  /* Hero: headline whitespace, taller search, chips separated + 44px targets. */
+  .s9-hero { margin-bottom: 8px; }
+  .s9-hero-copy { padding: 32px 20px 28px; }
+  .s9-hero-eyebrow { margin-bottom: 16px; }
+  .s9-hero h1 { font-size: clamp(32px, 5.2vw, 38px); line-height: 1.25; margin-bottom: 16px; }
+  .s9-hero-sub { font-size: 16px; line-height: 1.7; margin-bottom: 24px; }
+  .s9-search { margin: 0 0 20px; }
+  .s9-search-box { padding: 6px; }
+  .s9-search-box input { min-height: 48px; padding: 12px 8px; font-size: 16px; }
+  .s9-search-btn { min-height: 52px; padding: 14px 16px; }
+  .s9-suggest button { min-height: 44px; padding: 12px 16px; }
+  .s9-chips { gap: 10px; }
+  .s9-chip { min-height: 44px; padding: 9px 16px; gap: 8px; }
+  .s9-hero-motif { display: none; } /* decorative motif could touch the floating card */
+  .s9-hero-visual { min-height: 380px; }
+  .s9-float { padding: 14px 16px; }
+  .s9-float-link { display: inline-block; padding: 6px 0; min-height: 32px; }
+
+  /* Popular plans: rows breathe, price prominent, specs separated. */
+  .s9-plan { gap: 12px 16px; padding: 22px 8px; }
+  .s9-plan-name { font-size: 17px; }
+  .s9-plan-country { margin-top: 4px; }
+  .s9-plan-specs { gap: 16px; flex-wrap: wrap; }
+  .s9-plan-spec b { font-size: 15px; }
+  .s9-plan-spec i { margin-top: 2px; }
+  .s9-plan-price { font-size: 24px; }
+  .s9-plan-cta { margin-top: 2px; }
+  .s9-plans-error { padding: 24px 20px; }
+
+  /* Destinations: 16px between cards, 20px card padding, fields separated. */
+  .s9-grid { gap: 16px; }
+  .s9-dest-body { padding: 20px; gap: 4px; }
+  .s9-dest-name { font-size: 19px; }
+  .s9-dest-price { margin-top: 10px; }
+  .s9-dest-count { margin-top: 2px; }
+  .s9-dest-go { padding-top: 12px; }
+
+  /* Why SIM9: feature rhythm, heading/description separation. */
+  .s9-why { gap: 16px; }
+  .s9-why-card { padding: 20px; }
+  .s9-why-icon { margin-bottom: 14px; }
+  .s9-why-card h3 { font-size: 17px; margin-bottom: 8px; }
+  .s9-why-card p { line-height: 1.7; }
+  .s9-why-card--lead .s9-why-num { margin-bottom: 10px; }
+  .s9-why-providers { margin-top: 16px; }
+
+  /* How It Works: steps separated, numbers/headings room. */
+  .s9-steps { gap: 0; }
+  .s9-step { padding: 24px 0 24px 64px; }
+  .s9-step-num { top: 24px; }
+  .s9-step h3 { font-size: 17px; margin-bottom: 8px; }
+  .s9-step p { line-height: 1.7; }
+
+  /* FAQ: tappable 44px+ rows, answer breathing room. */
+  .s9-faq summary { min-height: 44px; padding: 20px 8px; }
+  .s9-faq .s9-answer { padding: 0 8px 20px; line-height: 1.75; }
+
+  /* Airport Buddy: image/heading/description/CTA separation, distinct CTA. */
+  .s9-buddy { margin-top: 64px; }
+  .s9-buddy-copy { padding: 32px 20px; }
+  .s9-buddy h2 { font-size: 26px; line-height: 1.3; margin-bottom: 14px; }
+  .s9-buddy p { font-size: 15px; margin-bottom: 24px; }
+  .s9-buddy-meta { gap: 8px 14px; margin-bottom: 24px; }
+  .s9-buddy-btn { display: block; width: 100%; text-align: center; min-height: 52px; padding: 14px 26px; }
+  .s9-buddy-note { margin-top: 14px; }
+
+  /* Touch / focus: clear states on interactive elements. */
+  .s9 a:focus-visible, .s9 button:focus-visible, .s9 summary:focus-visible { outline: 2px solid #a9341f; outline-offset: 2px; }
+  .s9-search-btn:active, .s9-buddy-btn:active { transform: translateY(1px); }
+}
+@media (max-width: 359px) {
+  /* 320px class: tighter hero type + copy so nothing feels cramped. */
+  .s9 { --mobile-page-gutter: 16px; }
+  .s9-hero-copy { padding: 28px 16px 24px; }
+  .s9-hero h1 { font-size: 32px; }
+  .s9-hero-sub { font-size: 15px; }
+  .s9-step-ghost { font-size: 44px; }
+  .s9-float-a, .s9-float-b { left: 12px; }
+}
+@media (min-width: 414px) and (max-width: 768px) {
+  .s9 { --mobile-page-gutter: 24px; }
+}
 @media (prefers-reduced-motion: reduce) {
   .s9 *, .s9 *::before, .s9 *::after { animation: none !important; transition: none !important; }
 }
@@ -236,7 +342,7 @@ cascade:
       <div class="s9-search">
         <div class="s9-search-box">
           <svg class="s9-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
-          <input id="s9-search-input" type="text" placeholder="목적지를 입력하세요 (예: 일본, 태국)" autocomplete="off" aria-label="목적지 검색" aria-describedby="s9-search-hint">
+          <input id="s9-search-input" type="text" placeholder="목적지를 입력하세요" autocomplete="off" aria-label="목적지 검색" aria-describedby="s9-search-hint">
           <button class="s9-search-btn" id="s9-search-btn" type="button">검색</button>
         </div>
         <div class="s9-suggest" id="s9-suggest" role="listbox"></div>
