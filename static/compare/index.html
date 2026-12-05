@@ -290,6 +290,91 @@ body.has-compare-bar .wrap{padding-bottom:120px}
   .price-row{grid-template-columns:1fr}
   .price-row .dash{display:none}
 }
+
+/* ── 모바일 간격/레이아웃 오버홀 (≤768px) ──────────────── */
+/* 래퍼 폭 실측: body 패딩 0, *{box-sizing:border-box}이므로
+   width:min(1160px,100% - 32px) → 화면 가장자리에서 카드까지 16px.
+   브리프 목표(360/375/390px→20px, 414/430px→24px)에 못 미치므로
+   폭만 바꿔 바깥 여백을 20px(414px 이상은 24px)로 맞춘다.
+   내부 패딩은 그대로 둬 이중 여백을 만들지 않는다. */
+@media (max-width:768px){
+  :root{
+    --mobile-page-gutter:20px;
+    --mobile-section-spacing:64px;
+    --mobile-card-padding:20px;
+    --mobile-component-gap:16px;
+    --mobile-form-gap:16px;
+    --mobile-heading-gap:20px;
+  }
+  .sitenav-inner,.topbar-inner,.wrap,.compare-bar-inner{width:min(1160px,calc(100% - var(--mobile-page-gutter) * 2))}
+  /* 헤더: 타이틀 26px(페이지 제목 26-32px), 행 간격, 링크 터치 타겟 */
+  .topbar h1{font-size:26px; line-height:1.25; word-break:keep-all; text-wrap:balance}
+  .topbar-inner{padding:28px 18px 24px}
+  .topbar-row{gap:16px}
+  .topbar-sub{line-height:1.65}
+  .topbar-context{margin-top:10px}
+  .sitenav-inner{gap:16px}
+  .sitenav-links{gap:16px}
+  .sitenav-links a{display:inline-flex; align-items:center; min-height:44px; padding:10px 2px}
+  /* 필터: 카드 패딩 20px, 필드 간격 16px, 라벨-입력 8px */
+  .filters{padding:var(--mobile-card-padding); margin-bottom:16px}
+  /* 필터 헤더: 라벨은 한 줄로 고정, 노트는 자기 줄로 내려 keep-all로
+     단어 중간 끊김·외톨이 글자 없이 줄바꿈 (390px에서 "필/터", "…바뀝니/다" 방지). */
+  .filters-head{flex-wrap:wrap; margin-bottom:16px; padding-bottom:14px}
+  .filters-label{white-space:nowrap; flex:none}
+  .filters-note{flex:1 1 100%; word-break:keep-all}
+  .filters-grid{gap:16px}
+  .field{gap:8px}
+  .price-row{gap:16px}
+  .filters-foot{margin-top:16px; gap:12px}
+  /* 활성 필터 칩: 44px 높이, 닫기 버튼 28px */
+  .chips{gap:10px; margin-bottom:16px}
+  .chip{min-height:44px; padding:8px 8px 8px 14px}
+  .chip button{width:28px; height:28px}
+  /* 결과 스트립: 제목-목록 간격 */
+  .result-strip{padding:8px 0 16px; gap:12px}
+  /* 요금제 카드: 컴포넌트 간격 16px, 카드 패딩 20px 유지 */
+  .plans{gap:16px}
+  .plan-card{padding:20px; gap:16px}
+  .plan-top{gap:12px}
+  .plan-name{font-size:16px; line-height:1.5}
+  .plan-badges{gap:8px}
+  .compare-check{min-height:44px; padding:6px 10px}
+  .stat-row{padding:14px 10px; gap:10px}
+  .price-row2{gap:16px}
+  .plan-meta{line-height:1.6}
+  /* 상태 카드 */
+  .state-card{padding:32px 20px}
+  .state-card h2{font-size:24px}
+  /* Airport Buddy: 패딩 28/20px, 제목-본문-CTA 분리, CTA 전폭 */
+  .buddy{padding:28px 20px; margin-top:32px}
+  .buddy h2{font-size:26px; margin-bottom:10px; word-break:keep-all}
+  .buddy p{font-size:15px; line-height:1.7; margin-bottom:20px}
+  .buddy-btn{display:block; width:100%; text-align:center; min-height:52px}
+  .buddy-note{margin-top:16px}
+  .page-foot{margin-top:28px}
+  /* 비교 바: safe-area 대응, 하단 겹침 방지 여유 */
+  body.has-compare-bar .wrap{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+  .compare-bar-inner{padding:12px 18px calc(12px + env(safe-area-inset-bottom)); gap:16px}
+  /* 비교 모달: 화면 가장자리 20px 확보 */
+  .modal-overlay{padding:24px var(--mobile-page-gutter)}
+  .modal-head{margin-bottom:16px}
+  /* 토스트: 거터에 맞춤 */
+  .toast{max-width:calc(100vw - var(--mobile-page-gutter) * 2)}
+  /* 터치 피드백 */
+  .buy-btn:active,.compare-btn:active,.action-btn:active,.buddy-btn:active{transform:translateY(1px)}
+}
+@media (max-width:359px){
+  :root{--mobile-page-gutter:16px}
+  .sitenav-inner,.topbar-inner,.wrap,.compare-bar-inner{width:min(1160px,calc(100% - var(--mobile-page-gutter) * 2))}
+  .topbar h1{font-size:26px}
+  .plan-card{padding:18px}
+  .buddy{padding:24px 18px}
+}
+@media (min-width:414px) and (max-width:768px){
+  :root{--mobile-page-gutter:24px}
+  .sitenav-inner,.topbar-inner,.wrap,.compare-bar-inner{width:min(1160px,calc(100% - var(--mobile-page-gutter) * 2))}
+}
 </style>
 </head>
 <body>
