@@ -18,11 +18,11 @@
   /* 고정 헤더 스페이서: 테마 fixed 레이아웃이 148px 스페이서
      (themes/blowfish/layouts/partials/header/fixed.html의
      <div class="min-h-[148px]">)를 넣지만, 모바일 실제 헤더 높이는
-     72px(로고 34px + .main-menu 패딩 16px, min-height 56px)이라
-     헤더 아래 76px의 빈 공간이 생긴다. 스페이서를 96px로 줄여
-     히어로 위 간격을 24px로 맞춘다. 데스크톱은 건드리지 않는다. */
+     65px(2026-12-06 실측)이라 148px 스페이서는 히어로 위에 83px의
+     빈 공간을 만든다. 스페이서를 88px로 줄여 히어로 위 간격을
+     23px(실측)로 맞춘다. 데스크톱은 건드리지 않는다. */
   div[class="min-h-[148px]"] {
-    min-height: 96px !important;
+    min-height: 88px !important;
   }
   /* 헤더: 로고/햄버거 주변 여유, 헤더 높이 확보. */
   .main-menu {
