@@ -53,7 +53,7 @@ a{color:var(--accent)}
 .sitenav-logo{font-size:19px; font-weight:800; letter-spacing:.02em; color:var(--ink)}
 .sitenav-logo img{display:block; height:26px; width:auto}
 .sitenav-logo span{color:var(--accent)}
-.sitenav-links{display:flex; gap:20px; margin-left:auto; flex-wrap:nowrap; overflow-x:auto; white-space:nowrap}
+.sitenav-links{display:flex; gap:20px; margin-left:auto; flex-wrap:nowrap; overflow-x:auto; white-space:nowrap; -webkit-mask-image:linear-gradient(to right,#000 88%,transparent); mask-image:linear-gradient(to right,#000 88%,transparent)}
 .sitenav-links a{font-size:14px; font-weight:600; color:var(--ink2)}
 .sitenav-links a:hover{color:var(--accent)}
 
@@ -67,7 +67,7 @@ a{color:var(--accent)}
   color:var(--ink); font-size:14px; font-weight:700;
 }
 .back-btn:hover{border-color:var(--ink)}
-.topbar h1{margin:0; font-size:29px; font-weight:800; letter-spacing:-.03em; line-height:1.3; color:var(--ink)}
+.topbar h1{margin:0; font-size:29px; font-weight:800; letter-spacing:-.02em; line-height:1.3; color:var(--ink)}
 .topbar-sub{margin:6px 0 0; color:var(--ink2); font-size:15px}
 .fx-pill{
   margin-left:auto; display:inline-flex; align-items:center; gap:6px; min-height:44px;
@@ -154,7 +154,7 @@ body.has-compare-bar .wrap{padding-bottom:120px}
 .stat-row .stat-value{font-size:15px; font-weight:800; color:var(--ink); overflow-wrap:anywhere}
 .stat-row .stat-sub{font-size:11.5px; color:var(--ink2); margin-top:2px}
 .price-row2{display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin-top:auto}
-.krw{font-size:24px; font-weight:800; letter-spacing:-.03em; color:var(--ink); line-height:1.1}
+.krw{font-size:24px; font-weight:800; letter-spacing:-.02em; color:var(--ink); line-height:1.1}
 .usd{font-size:13px; color:var(--ink2); margin-top:4px}
 .buy-btn{
   flex:none; min-height:52px; padding:14px 26px; border-radius:10px; border:none;
@@ -170,7 +170,7 @@ body.has-compare-bar .wrap{padding-bottom:120px}
 .sk{border-radius:8px; background:linear-gradient(90deg,#F7F8FA 25%,#e4ddd0 50%,#F7F8FA 75%); background-size:200% 100%; animation:shimmer 1.2s infinite}
 @keyframes shimmer{from{background-position:200% 0} to{background-position:-200% 0}}
 .state-card{padding:36px 20px; text-align:center}
-.state-card h2{margin:0 0 8px; font-size:24px; color:var(--ink); font-weight:800; letter-spacing:-.03em}
+.state-card h2{margin:0 0 8px; font-size:24px; color:var(--ink); font-weight:800; letter-spacing:-.02em}
 .state-card p{margin:0 0 18px; color:var(--ink2); font-size:14px}
 .state-card .big{font-size:36px; margin-bottom:10px}
 .action-btn{
@@ -184,7 +184,7 @@ body.has-compare-bar .wrap{padding-bottom:120px}
   margin-top:28px; padding:24px 22px; border-radius:14px; border:1px solid var(--line2);
   background:#fff; color:var(--ink);
 }
-.buddy h2{margin:0 0 8px; font-size:29px; font-weight:800; letter-spacing:-.03em; line-height:1.3}
+.buddy h2{margin:0 0 8px; font-size:29px; font-weight:800; letter-spacing:-.02em; line-height:1.3}
 .buddy p{margin:0 0 18px; color:var(--ink2); font-size:14px; line-height:1.6; max-width:520px}
 .buddy-btn{
   min-height:52px; padding:14px 26px; border-radius:10px; border:none; background:var(--accent);
@@ -256,11 +256,11 @@ body.has-compare-bar .wrap{padding-bottom:120px}
 
 
 /* ── 프리미엄 에디토리얼 업그레이드 ───────── */
-.topbar-eyebrow{font-size:12.5px; font-weight:800; letter-spacing:.06em; color:var(--accent); text-transform:uppercase; margin:0 0 8px}
+.topbar-eyebrow{font-size:12.5px; font-weight:800; letter-spacing:.03em; color:var(--accent); text-transform:uppercase; margin:0 0 8px}
 .topbar-context{margin:8px 0 0; font-size:13px; font-weight:600; color:var(--faint)}
 .topbar-context strong{color:var(--ink)}
 .filters-head{display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid var(--line)}
-.filters-label{font-size:12.5px; font-weight:800; letter-spacing:.06em; color:var(--accent); text-transform:uppercase}
+.filters-label{font-size:12.5px; font-weight:800; letter-spacing:.03em; color:var(--accent); text-transform:uppercase}
 .filters-note{font-size:12.5px; color:var(--faint)}
 /* 데스크톱: 결과는 구조화 행 목록 (카드 그리드 대신 구분선 행) */
 @media (min-width:960px){
@@ -298,78 +298,79 @@ body.has-compare-bar .wrap{padding-bottom:120px}
    폭만 바꿔 바깥 여백을 20px(414px 이상은 24px)로 맞춘다.
    내부 패딩은 그대로 둬 이중 여백을 만들지 않는다. */
 @media (max-width:768px){
+  /* 사용 중인 모바일 변수만 유지 (미사용 4종 --mobile-section-spacing /
+     --mobile-component-gap / --mobile-form-gap / --mobile-heading-gap 제거). */
   :root{
     --mobile-page-gutter:20px;
-    --mobile-section-spacing:64px;
-    --mobile-card-padding:20px;
-    --mobile-component-gap:16px;
-    --mobile-form-gap:16px;
-    --mobile-heading-gap:20px;
+    --mobile-card-padding:16px;
   }
   .sitenav-inner,.topbar-inner,.wrap,.compare-bar-inner{width:min(1160px,calc(100% - var(--mobile-page-gutter) * 2))}
-  /* 헤더: 타이틀 26px(페이지 제목 26-32px), 행 간격, 링크 터치 타겟 */
+  /* 상단바-필터 간격 20→16px (≤640px 규칙보다 뒤에 있어 이 값이 적용됨) */
+  .wrap{padding-top:16px}
+  /* 헤더: 상단 여백 28→20px, 타이틀 26px, 행 간격 16→12px,
+     부제·컨텍스트 간격 축소 (FX 필은 행 간격으로 바로 붙음) */
   .topbar h1{font-size:26px; line-height:1.25; word-break:keep-all; text-wrap:balance}
-  .topbar-inner{padding:28px 18px 24px}
-  .topbar-row{gap:16px}
-  .topbar-sub{line-height:1.65}
-  .topbar-context{margin-top:10px}
+  .topbar-inner{padding:20px 18px}
+  .topbar-row{gap:12px}
+  .topbar-sub{line-height:1.6; word-break:keep-all; text-wrap:balance}
+  .topbar-context{margin-top:6px}
   .sitenav-inner{gap:16px}
   .sitenav-links{gap:16px}
   .sitenav-links a{display:inline-flex; align-items:center; min-height:44px; padding:10px 2px}
-  /* 필터: 카드 패딩 20px, 필드 간격 16px, 라벨-입력 8px */
-  .filters{padding:var(--mobile-card-padding); margin-bottom:16px}
+  /* 필터: 카드 패딩 20→16px, 필드 간격 16→14px, 헤더·푸터 간격 축소 */
+  .filters{padding:var(--mobile-card-padding); margin-bottom:14px}
   /* 필터 헤더: 라벨은 한 줄로 고정, 노트는 자기 줄로 내려 keep-all로
      단어 중간 끊김·외톨이 글자 없이 줄바꿈 (390px에서 "필/터", "…바뀝니/다" 방지). */
-  .filters-head{flex-wrap:wrap; margin-bottom:16px; padding-bottom:14px}
+  .filters-head{flex-wrap:wrap; margin-bottom:12px; padding-bottom:10px}
   .filters-label{white-space:nowrap; flex:none}
   .filters-note{flex:1 1 100%; word-break:keep-all}
-  .filters-grid{gap:16px}
+  .filters-grid{gap:14px}
   .field{gap:8px}
-  .price-row{gap:16px}
-  .filters-foot{margin-top:16px; gap:12px}
+  .price-row{gap:14px}
+  .filters-foot{margin-top:12px; gap:12px}
   /* 활성 필터 칩: 44px 높이, 닫기 버튼 28px */
-  .chips{gap:10px; margin-bottom:16px}
+  .chips{gap:10px; margin-bottom:12px}
   .chip{min-height:44px; padding:8px 8px 8px 14px}
   .chip button{width:28px; height:28px}
   /* 결과 스트립: 제목-목록 간격 */
-  .result-strip{padding:8px 0 16px; gap:12px}
-  /* 요금제 카드: 컴포넌트 간격 16px, 카드 패딩 20px 유지 */
-  .plans{gap:16px}
-  .plan-card{padding:20px; gap:16px}
+  .result-strip{padding:6px 0 12px; gap:12px}
+  /* 요금제 카드: 패딩 20→16px, 컴포넌트 간격 16→12px, 카드 간격 16→14px */
+  .plans{gap:14px}
+  .plan-card{padding:var(--mobile-card-padding); gap:12px}
   .plan-top{gap:12px}
   .plan-name{font-size:16px; line-height:1.5}
   .plan-badges{gap:8px}
   .compare-check{min-height:44px; padding:6px 10px}
-  .stat-row{padding:14px 10px; gap:10px}
-  .price-row2{gap:16px}
+  .stat-row{padding:12px 8px; gap:8px}
+  .price-row2{gap:12px}
   .plan-meta{line-height:1.6}
   /* 상태 카드 */
-  .state-card{padding:32px 20px}
+  .state-card{padding:28px 16px}
   .state-card h2{font-size:24px}
-  /* Airport Buddy: 패딩 28/20px, 제목-본문-CTA 분리, CTA 전폭 */
-  .buddy{padding:28px 20px; margin-top:32px}
-  .buddy h2{font-size:26px; margin-bottom:10px; word-break:keep-all}
-  .buddy p{font-size:15px; line-height:1.7; margin-bottom:20px}
+  /* Airport Buddy: 패딩 28/20→20/16px, 상단 여백 32→28px, CTA 전폭 */
+  .buddy{padding:20px 16px; margin-top:28px}
+  .buddy h2{font-size:26px; margin-bottom:8px; word-break:keep-all}
+  .buddy p{font-size:15px; line-height:1.7; margin-bottom:16px}
   .buddy-btn{display:block; width:100%; text-align:center; min-height:52px}
-  .buddy-note{margin-top:16px}
-  .page-foot{margin-top:28px}
+  .buddy-note{margin-top:12px}
+  .page-foot{margin-top:20px}
   /* 비교 바: safe-area 대응, 하단 겹침 방지 여유 */
   body.has-compare-bar .wrap{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
-  .compare-bar-inner{padding:12px 18px calc(12px + env(safe-area-inset-bottom)); gap:16px}
+  .compare-bar-inner{padding:12px 18px calc(12px + env(safe-area-inset-bottom)); gap:12px}
   /* 비교 모달: 화면 가장자리 20px 확보 */
   .modal-overlay{padding:24px var(--mobile-page-gutter)}
-  .modal-head{margin-bottom:16px}
+  .modal-head{margin-bottom:12px}
   /* 토스트: 거터에 맞춤 */
   .toast{max-width:calc(100vw - var(--mobile-page-gutter) * 2)}
   /* 터치 피드백 */
   .buy-btn:active,.compare-btn:active,.action-btn:active,.buddy-btn:active{transform:translateY(1px)}
 }
 @media (max-width:359px){
+  /* 320px: 거터만 16px로 축소. 패딩·폰트 오버라이드는 ≤768px과 동일해 제거함
+     (기존 plan-card 18px / buddy 24px·18px 오버라이드는 작은 화면에서
+     오히려 패딩을 키우는 충돌이었음). */
   :root{--mobile-page-gutter:16px}
   .sitenav-inner,.topbar-inner,.wrap,.compare-bar-inner{width:min(1160px,calc(100% - var(--mobile-page-gutter) * 2))}
-  .topbar h1{font-size:26px}
-  .plan-card{padding:18px}
-  .buddy{padding:24px 18px}
 }
 @media (min-width:414px) and (max-width:768px){
   :root{--mobile-page-gutter:24px}
