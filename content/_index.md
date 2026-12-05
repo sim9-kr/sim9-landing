@@ -226,17 +226,31 @@ cascade:
      that double-padding made the hero 310px wide on 2026-12-05. */
   .s9 {
     --mobile-page-gutter: 20px;
-    --mobile-section-spacing: 72px;
-    --mobile-card-padding: 20px;
-    --mobile-component-gap: 16px;
-    --mobile-form-gap: 16px;
-    --mobile-heading-gap: 20px;
+    --mobile-section-spacing: 48px;
+    --mobile-card-padding: 18px;
+    --mobile-heading-gap: 16px;
   }
   /* Korean headings: keep words whole, never strand a single-word line. */
   .s9 h1, .s9 h2, .s9 h3 { word-break: keep-all; overflow-wrap: break-word; text-wrap: balance; }
   .s9-hero-sub, .s9-section-head p, .s9-step p, .s9-why-card p { word-break: keep-all; }
 
-  /* Sections: 64-80px gaps, heading -> content 16-24px. */
+  /* Theme conflict (Blowfish .prose): every img gets 2em (31px at the .s9
+     15.5px font-size) vertical margins. That pushed the hero photo 31px
+     down inside its frame (and would leave 31px gaps around the restacked
+     mobile photo, plus shift destination/buddy photo framing). Zero it on
+     mobile; desktop keeps the theme behaviour. */
+  .s9 img { margin: 0; }
+
+  /* Letter-spacing (mobile): natural Korean spacing. Base rules keep the
+     desktop values; these overrides fix the too-loose mobile tracking:
+     uppercase labels .06em -> .02-.03em, Korean headings -.035/-.03em -> -.02em. */
+  .s9-eyebrow, .s9-float-label, .s9-dest-code, .s9-buddy-eyebrow { letter-spacing: .03em; }
+  .s9-hero-eyebrow { letter-spacing: .02em; }
+  .s9-float-route { letter-spacing: .02em; }
+  .s9-hero h1, .s9-section-head h2, .s9-buddy h2, .s9-plan-price,
+  .s9-why-card--lead .s9-why-num, .s9-step-ghost { letter-spacing: -.02em; }
+
+  /* Sections: 44-56px gaps, heading -> content 14-20px. */
   .s9-section { padding: var(--mobile-section-spacing) 0 8px; }
   .s9-section-head { margin-bottom: var(--mobile-heading-gap); gap: 8px 12px; }
   .s9-section-head h2 { font-size: 26px; line-height: 1.25; margin-bottom: 8px; }
@@ -245,11 +259,11 @@ cascade:
 
   /* Hero: headline whitespace, taller search, chips separated + 44px targets. */
   .s9-hero { margin-bottom: 8px; }
-  .s9-hero-copy { padding: 32px 20px 28px; }
-  .s9-hero-eyebrow { margin-bottom: 16px; }
-  .s9-hero h1 { font-size: clamp(32px, 5.2vw, 38px); line-height: 1.25; margin-bottom: 16px; }
-  .s9-hero-sub { font-size: 16px; line-height: 1.7; margin-bottom: 24px; }
-  .s9-search { margin: 0 0 20px; }
+  .s9-hero-copy { padding: 24px 20px 24px; }
+  .s9-hero-eyebrow { margin-bottom: 12px; }
+  .s9-hero h1 { font-size: clamp(32px, 5.2vw, 38px); line-height: 1.25; margin-bottom: 12px; }
+  .s9-hero-sub { font-size: 16px; line-height: 1.7; margin-bottom: 20px; text-wrap: balance; }
+  .s9-search { margin: 0 0 14px; }
   .s9-search-box { padding: 6px; }
   .s9-search-box input { min-height: 48px; padding: 12px 8px; font-size: 16px; }
   .s9-search-btn { min-height: 52px; padding: 14px 16px; }
@@ -257,12 +271,18 @@ cascade:
   .s9-chips { gap: 10px; }
   .s9-chip { min-height: 44px; padding: 9px 16px; gap: 8px; }
   .s9-hero-motif { display: none; } /* decorative motif could touch the floating card */
-  .s9-hero-visual { min-height: 380px; }
-  .s9-float { padding: 14px 16px; }
+  /* Hero visual restack (2026-12-06): the float cards must NOT cover the
+     photo on mobile. Image first, then both cards as normal-flow blocks
+     below it, 12px apart. Desktop keeps the absolute overlay; this is
+     mobile-only (<=768px). No negative margins, no absolute collisions. */
+  .s9-hero-visual { position: static; min-height: 0; display: flex; flex-direction: column; gap: 12px; padding: 12px; background: #fff; }
+  .s9-hero-visual > img { position: static; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 10px; }
+  .s9-float { position: static; max-width: none; padding: 14px 16px; box-shadow: 0 8px 20px -10px rgba(29,26,22,.22); }
+  .s9-float-a, .s9-float-b { max-width: none; }
   .s9-float-link { display: inline-block; padding: 6px 0; min-height: 32px; }
 
   /* Popular plans: rows breathe, price prominent, specs separated. */
-  .s9-plan { gap: 12px 16px; padding: 22px 8px; }
+  .s9-plan { gap: 12px 16px; padding: 18px 8px; }
   .s9-plan-name { font-size: 17px; }
   .s9-plan-country { margin-top: 4px; }
   .s9-plan-specs { gap: 16px; flex-wrap: wrap; }
@@ -272,42 +292,43 @@ cascade:
   .s9-plan-cta { margin-top: 2px; }
   .s9-plans-error { padding: 24px 20px; }
 
-  /* Destinations: 16px between cards, 20px card padding, fields separated. */
+  /* Destinations: 16px between cards, card-padding token, fields separated.
+     Photos stay 16/9 object-fit cover; all text lives below the image. */
   .s9-grid { gap: 16px; }
-  .s9-dest-body { padding: 20px; gap: 4px; }
+  .s9-dest-body { padding: var(--mobile-card-padding); gap: 4px; }
   .s9-dest-name { font-size: 19px; }
-  .s9-dest-price { margin-top: 10px; }
+  .s9-dest-price { margin-top: 8px; }
   .s9-dest-count { margin-top: 2px; }
-  .s9-dest-go { padding-top: 12px; }
+  .s9-dest-go { padding-top: 10px; }
 
   /* Why SIM9: feature rhythm, heading/description separation. */
   .s9-why { gap: 16px; }
-  .s9-why-card { padding: 20px; }
-  .s9-why-icon { margin-bottom: 14px; }
-  .s9-why-card h3 { font-size: 17px; margin-bottom: 8px; }
+  .s9-why-card { padding: var(--mobile-card-padding); }
+  .s9-why-icon { margin-bottom: 12px; }
+  .s9-why-card h3 { font-size: 17px; margin-bottom: 6px; }
   .s9-why-card p { line-height: 1.7; }
-  .s9-why-card--lead .s9-why-num { margin-bottom: 10px; }
-  .s9-why-providers { margin-top: 16px; }
+  .s9-why-card--lead .s9-why-num { margin-bottom: 8px; }
+  .s9-why-providers { margin-top: 14px; }
 
   /* How It Works: steps separated, numbers/headings room. */
   .s9-steps { gap: 0; }
-  .s9-step { padding: 24px 0 24px 64px; }
-  .s9-step-num { top: 24px; }
-  .s9-step h3 { font-size: 17px; margin-bottom: 8px; }
+  .s9-step { padding: 20px 0 20px 64px; }
+  .s9-step-num { top: 20px; }
+  .s9-step h3 { font-size: 17px; margin-bottom: 6px; }
   .s9-step p { line-height: 1.7; }
 
   /* FAQ: tappable 44px+ rows, answer breathing room. */
-  .s9-faq summary { min-height: 44px; padding: 20px 8px; }
-  .s9-faq .s9-answer { padding: 0 8px 20px; line-height: 1.75; }
+  .s9-faq summary { min-height: 44px; padding: 18px 8px; }
+  .s9-faq .s9-answer { padding: 0 8px 18px; line-height: 1.75; }
 
   /* Airport Buddy: image/heading/description/CTA separation, distinct CTA. */
-  .s9-buddy { margin-top: 64px; }
-  .s9-buddy-copy { padding: 32px 20px; }
-  .s9-buddy h2 { font-size: 26px; line-height: 1.3; margin-bottom: 14px; }
-  .s9-buddy p { font-size: 15px; margin-bottom: 24px; }
-  .s9-buddy-meta { gap: 8px 14px; margin-bottom: 24px; }
+  .s9-buddy { margin-top: 48px; }
+  .s9-buddy-copy { padding: 28px 20px; }
+  .s9-buddy h2 { font-size: 26px; line-height: 1.3; margin-bottom: 12px; }
+  .s9-buddy p { font-size: 15px; margin-bottom: 20px; }
+  .s9-buddy-meta { gap: 8px 14px; margin-bottom: 20px; }
   .s9-buddy-btn { display: block; width: 100%; text-align: center; min-height: 52px; padding: 14px 26px; }
-  .s9-buddy-note { margin-top: 14px; }
+  .s9-buddy-note { margin-top: 12px; }
 
   /* Touch / focus: clear states on interactive elements. */
   .s9 a:focus-visible, .s9 button:focus-visible, .s9 summary:focus-visible { outline: 2px solid #a9341f; outline-offset: 2px; }
@@ -316,11 +337,11 @@ cascade:
 @media (max-width: 359px) {
   /* 320px class: tighter hero type + copy so nothing feels cramped. */
   .s9 { --mobile-page-gutter: 16px; }
-  .s9-hero-copy { padding: 28px 16px 24px; }
+  .s9-hero-copy { padding: 22px 16px 20px; }
   .s9-hero h1 { font-size: 32px; }
   .s9-hero-sub { font-size: 15px; }
   .s9-step-ghost { font-size: 44px; }
-  .s9-float-a, .s9-float-b { left: 12px; }
+  /* (float left offsets removed 2026-12-06: cards are static flow below the photo now) */
 }
 @media (min-width: 414px) and (max-width: 768px) {
   .s9 { --mobile-page-gutter: 24px; }
