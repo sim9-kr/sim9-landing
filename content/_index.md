@@ -177,10 +177,8 @@ cascade:
 .s9-buddy-note { display: block; margin-top: 12px; font-size: 12px; color: #8d8577; }
 
 @media (max-width: 639px) {
-  /* 모바일 래퍼 여백: .s9를 좌우 16px씩 안쪽으로 제한해 히어로 카드·요금제 행·목적지 카드·
-     Buddy 카드가 화면 가장자리에 닿지 않게 한다. 640px 이상은 기존 레이아웃 그대로.
-     (테마 body 패딩과 별개로 동작하므로, 테마 래퍼 패딩이 없어도 최소 16px이 보장된다.) */
-  .s9 { width: min(1024px, 100% - 32px); }
+  /* 정정: 테마 body에 이미 px-6(24px) 패딩이 있어, 여기에 16px 인셋을 더하면
+     좌우 40px씩 빠져 히어로가 너무 좁아진다. .s9 폭은 건드리지 않고 body 패딩만 쓴다. */
   /* 좁은 화면에서 플로팅 카드가 히어로 사진 오른쪽 가장자리에 닿지 않게 상한을 둔다. */
   .s9-float-a, .s9-float-b { max-width: calc(100% - 28px); }
 }
