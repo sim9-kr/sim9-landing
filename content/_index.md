@@ -384,13 +384,13 @@ cascade:
         <div class="s9-float-label">Popular destination</div>
         <div class="s9-float-dest">일본 · Japan</div>
         <div class="s9-float-route">ICN → HND · TOKYO</div>
-        <div class="s9-float-price">최저가 <strong id="s9-hero-price">₩2,638</strong>부터 · <span id="s9-hero-count">80개 플랜</span></div>
+        <div class="s9-float-price">최저가 <strong id="s9-hero-price">₩2,635</strong>부터 · <span id="s9-hero-count">80개 플랜</span></div>
         <span class="s9-float-live">실시간 최저가 확인 중</span>
       </div>
       <div class="s9-float s9-float-b">
         <div class="s9-float-label">Price preview</div>
         <div class="s9-float-plan" id="s9-hero-plan">Airalo · 500MB · 7일</div>
-        <div class="s9-float-price"><strong id="s9-hero-plan-price">₩2,638</strong> <span id="s9-hero-plan-usd">$2.00</span></div>
+        <div class="s9-float-price"><strong id="s9-hero-plan-price">₩2,635</strong> <span id="s9-hero-plan-usd">$2.00</span></div>
         <a class="s9-float-link" href="/compare/?country=JP">이 요금제 비교하기 →</a>
       </div>
     </div>
