@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-09T03:33:18.503030+00:00",
-  "fx_rate": 1318.9,
-  "fx_date": "2026-12-09",
-  "total_count": 10322,
+  "generated_at": "2026-12-10T03:33:20.178913+00:00",
+  "fx_rate": 1319.26,
+  "fx_date": "2026-12-10",
+  "total_count": 10435,
   "popular": [
     {
       "country_code": "JP",
@@ -68,7 +68,7 @@
       "country_code": "US",
       "country_ko": "미국",
       "country_en": "United States",
-      "count": 94,
+      "count": 93,
       "lowest_price_usd": 1.29
     },
     {
