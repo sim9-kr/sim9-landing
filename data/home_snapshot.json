@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-13T03:33:28.525496+00:00",
-  "fx_rate": 1325.55,
-  "fx_date": "2026-12-13",
-  "total_count": 10435,
+  "generated_at": "2026-12-14T03:33:22.001141+00:00",
+  "fx_rate": 1325.31,
+  "fx_date": "2026-12-14",
+  "total_count": 11087,
   "popular": [
     {
       "country_code": "JP",
@@ -40,84 +40,84 @@
       "country_code": "JP",
       "country_ko": "일본",
       "country_en": "Japan",
-      "count": 80,
+      "count": 92,
       "lowest_price_usd": 2.0
     },
     {
       "country_code": "KR",
       "country_ko": "한국",
       "country_en": "Korea",
-      "count": 74,
+      "count": 75,
       "lowest_price_usd": 1.03
     },
     {
       "country_code": "TH",
       "country_ko": "태국",
       "country_en": "Thailand",
-      "count": 75,
+      "count": 76,
       "lowest_price_usd": 1.44
     },
     {
       "country_code": "VN",
       "country_ko": "베트남",
       "country_en": "Vietnam",
-      "count": 72,
+      "count": 80,
       "lowest_price_usd": 1.01
     },
     {
       "country_code": "US",
       "country_ko": "미국",
       "country_en": "United States",
-      "count": 93,
+      "count": 97,
       "lowest_price_usd": 1.29
     },
     {
       "country_code": "CA",
       "country_ko": "캐나다",
       "country_en": "Canada",
-      "count": 80,
+      "count": 81,
       "lowest_price_usd": 1.13
     },
     {
       "country_code": "AU",
       "country_ko": "호주",
       "country_en": "Australia",
-      "count": 78,
+      "count": 90,
       "lowest_price_usd": 1.66
     },
     {
       "country_code": "GB",
       "country_ko": "영국",
       "country_en": "United Kingdom",
-      "count": 73,
+      "count": 74,
       "lowest_price_usd": 1.36
     },
     {
       "country_code": "SG",
       "country_ko": "싱가포르",
       "country_en": "Singapore",
-      "count": 72,
+      "count": 73,
       "lowest_price_usd": 2.05
     },
     {
       "country_code": "CN",
       "country_ko": "중국",
       "country_en": "China",
-      "count": 70,
-      "lowest_price_usd": 1.04
+      "count": 79,
+      "lowest_price_usd": 1.2
     },
     {
       "country_code": "MY",
       "country_ko": "말레이시아",
       "country_en": "Malaysia",
-      "count": 74,
+      "count": 86,
       "lowest_price_usd": 1.01
     },
     {
       "country_code": "ID",
       "country_ko": "인도네시아",
       "country_en": "Indonesia",
-      "count": 73,
+      "count": 74,
       "lowest_price_usd": 1.1
     }
   ]
