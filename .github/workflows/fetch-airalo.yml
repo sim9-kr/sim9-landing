@@ -3,7 +3,7 @@ name: Fetch Airalo Plans
 on:
   schedule:
     # Airalo 파트너 메일(2026-12-09) 요구: GET /v2/packages 최소 1시간마다 동기화
-    - cron: '0 * * * *'
+    - cron: '17 * * * *'
   workflow_dispatch:
 
 jobs:
