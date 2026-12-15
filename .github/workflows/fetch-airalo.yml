@@ -4,7 +4,13 @@ on:
   schedule:
     # Airalo 파트너 메일(2026-12-09) 요구: GET /v2/packages 최소 1시간마다 동기화
     - cron: '17 * * * *'
+    # GitHub schedule 누락 실측(2026-12-15) → 30분 간격 이중 시도
+    - cron: '47 * * * *'
   workflow_dispatch:
+
+concurrency:
+  group: fetch-airalo
+  cancel-in-progress: false
 
 jobs:
   fetch:

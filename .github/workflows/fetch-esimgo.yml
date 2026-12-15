@@ -3,7 +3,13 @@ name: Fetch eSIM Go Plans
 on:
   schedule:
     - cron: '23 1 * * *'
+    # 누락 시 당일 재시도 (KST 16:23)
+    - cron: '23 7 * * *'
   workflow_dispatch:
+
+concurrency:
+  group: fetch-esimgo
+  cancel-in-progress: false
 
 jobs:
   fetch:
