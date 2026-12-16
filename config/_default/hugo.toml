@@ -10,6 +10,8 @@ languageCode = "ko-kr"
 # pluralizeListTitles = "true" # hugo function useful for non-english languages, find out more in  https://gohugo.io/getting-started/configuration/#pluralizelisttitles
 
 enableRobotsTXT = true
+# 국가별 페이지 포함 정적 sitemap.xml(static/sitemap.xml)을 쓰므로 자동 생성 끔 (2026-12-16)
+disableKinds = ["sitemap"]
 summaryLength = 0
 
 buildDrafts = false
