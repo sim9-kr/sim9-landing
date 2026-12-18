@@ -1,0 +1,16 @@
+# SIM9
+
+> 해외 eSIM 가격비교 — 국가별 eSIM 요금제를 한곳에서 비교.
+
+SIM9은 해외여행 eSIM 가격비교 서비스입니다. Airalo, eSIM Go, eSIM Access 등 제공업체 요금제를 국가·용량·기간별로 비교합니다.
+
+## 핵심 페이지
+
+- [홈](https://sim9.kr/): 해외 eSIM 가격비교
+- [가격비교](https://sim9.kr/compare/): 국가·용량·기간 필터로 요금제 비교
+- [국가별 페이지](https://sim9.kr/countries.html): 41개국 eSIM 최저가 목록
+- [일본 eSIM](https://sim9.kr/countries/jp.html): 일본 eSIM 가격비교
+
+## 사이트맵
+
+- [sitemap.xml](https://sim9.kr/sitemap.xml)
