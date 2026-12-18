@@ -110,11 +110,18 @@ def country_page(code, ko, data, rate, fx_date, today):
             f"최저가 {krw(lowest, rate)}({usd_label(lowest)})부터, {fx_date} 환율 기준입니다.")
     items = []
     for i, p in enumerate(plans, 1):
+        provider = PROVIDERS.get(p["provider"], p["provider"])
         items.append({"@type": "ListItem", "position": i, "item": {
             "@type": "Product",
             "name": f"{ko} eSIM {fmt_data(p)} {p['validity_days']}일",
+            "description": (f"{provider} 제공 {ko} eSIM 요금제, "
+                            f"데이터 {fmt_data(p)}, 사용 기간 {p['validity_days']}일"),
+            "image": "https://sim9.kr/images/og-1200x630.png",
+            "brand": {"@type": "Brand", "name": provider},
             "offers": {"@type": "Offer", "price": p["price_usd"],
-                       "priceCurrency": "USD"}}})
+                       "priceCurrency": "USD",
+                       "availability": "https://schema.org/InStock",
+                       "url": f"https://sim9.kr/compare/?country={code}"}}})
     ld = ('<script type="application/ld+json">'
           + json.dumps({"@context": "https://schema.org", "@type": "ItemList",
                         "name": f"{ko} eSIM 요금제", "numberOfItems": count,
