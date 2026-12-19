@@ -191,7 +191,7 @@ def main():
         '<a class="s9-dest s9-dest--small s9-dest--viewall" href="/compare/">'
         '<span class="s9-dest-body"><span class="s9-dest-code">ALL</span>'
         '<span class="s9-dest-name">모든 목적지 보기</span>'
-        '<span class="s9-dest-en">12개국 · 10,000개 이상 플랜</span>'
+        f'<span class="s9-dest-en">12개국 · {(total_count//100*100):,}개 이상 플랜</span>'
         '<span class="s9-dest-go">가격비교로 이동 →</span></span></a>')
 
     idx_path = os.path.join(ROOT, "content", "_index.md")
@@ -204,7 +204,31 @@ def main():
                       lambda m: m.group(1) + "".join(dests_html) + m.group(2),
                       md2, count=1, flags=re.S)
     assert n2 == 1, "DESTS 마커를 찾지 못함"
+
+    # --- 히어로 플로팅 카드 가격도 스냅샷 값으로 갱신 ---
+    # s9-hero-price / s9-hero-plan-price는 SNAPSHOT 마커 밖에 있어 그동안 갱신이 안 됐다.
+    # JS가 뜨면 실시간 값으로 덮지만, 초기 표시·JS-off·SEO용으로 스냅샷 값과 일치시켜야 한다.
+    jp = next((x for x in popular if x["country"]["code"] == "JP"), None)
+    if jp is not None:
+        jp_krw = fmt_krw(jp["plan"]["price_usd"], rate)
+        md2, n3 = re.subn(r'(<strong id="s9-hero-price">)₩[\d,]+(</strong>)',
+                          lambda m: m.group(1) + jp_krw + m.group(2), md2, count=1)
+        assert n3 == 1, "s9-hero-price를 찾지 못함"
+        md2, n4 = re.subn(r'(<strong id="s9-hero-plan-price">)₩[\d,]+(</strong>)',
+                          lambda m: m.group(1) + jp_krw + m.group(2), md2, count=1)
+        assert n4 == 1, "s9-hero-plan-price를 찾지 못함"
+
     open(idx_path, "w").write(md2)
+
+    # --- 총 플랜 수 표기 자동 반영 (실제 총수 100 단위 내림, 2026-12-19 사용자 결정) ---
+    label = f"{(total_count // 100 * 100):,}"
+    for rel in ["content/_index.md", "static/compare/index.html",
+                "layouts/partials/head.html", "config/_default/languages.ko.toml"]:
+        fp = os.path.join(ROOT, rel)
+        txt = open(fp).read()
+        txt = re.sub(r"[\d,]+개 이상", label + "개 이상", txt)
+        txt = re.sub(r"[\d,]+개\+", label + "개+", txt)
+        open(fp, "w").write(txt)
 
     print(f"스냅샷 생성 완료: 환율 {rate} ({fx_date}), 총 {total_count}개 플랜, "
           f"인기 {len(plans_html)}개, 목적지 {len(dests_html)}개")
