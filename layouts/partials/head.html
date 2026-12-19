@@ -9,8 +9,8 @@
 
   {{/* Title */}}
   {{ if .IsHome }}
-    <title>SIM9 - 해외 eSIM 가격비교 | 10,000개 이상 플랜 비교</title>
-    <meta name="title" content="SIM9 - 해외 eSIM 가격비교 | 10,000개 이상 플랜 비교">
+    <title>SIM9 - 해외 eSIM 가격비교 | 6,900개 이상 플랜 비교</title>
+    <meta name="title" content="SIM9 - 해외 eSIM 가격비교 | 6,900개 이상 플랜 비교">
   {{ else }}
     <title>{{ .Title | emojify }} &middot; {{ .Site.Title | emojify }}</title>
     <meta name="title" content="{{ .Title | emojify }} &middot; {{ .Site.Title | emojify }}">
@@ -52,7 +52,7 @@
   {{ end }}
 
   {{/* Social — 수동 OG/Twitter: og:locale ko_KR 고정, og:image 1200x630, twitter summary_large_image */}}
-  {{ $ogTitle := cond .IsHome "SIM9 - 해외 eSIM 가격비교 | 10,000개 이상 플랜 비교" (printf "%s · SIM9" .Title) }}
+  {{ $ogTitle := cond .IsHome "SIM9 - 해외 eSIM 가격비교 | 6,900개 이상 플랜 비교" (printf "%s · SIM9" .Title) }}
   {{ $ogDesc := (.Params.Description | default .Site.Params.description) }}
   {{ $ogImage := (.Site.Params.defaultSocialImage | default "/images/og-1200x630.png") | absURL }}
   <meta property="og:title" content="{{ $ogTitle }}">
