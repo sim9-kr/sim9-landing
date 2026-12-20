@@ -217,6 +217,11 @@ def main():
         md2, n4 = re.subn(r'(<strong id="s9-hero-plan-price">)₩[\d,]+(</strong>)',
                           lambda m: m.group(1) + jp_krw + m.group(2), md2, count=1)
         assert n4 == 1, "s9-hero-plan-price를 찾지 못함"
+        jp_count = next((d["count"] for d in dests if d["code"] == "JP"), None)
+        if jp_count is not None:
+            md2, n5 = re.subn(r'(<span id="s9-hero-count">)[\d,]+개 플랜(</span>)',
+                              lambda m: m.group(1) + f"{jp_count:,}개 플랜" + m.group(2), md2, count=1)
+            assert n5 == 1, "s9-hero-count를 찾지 못함"
 
     open(idx_path, "w").write(md2)
 
