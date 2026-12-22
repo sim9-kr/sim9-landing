@@ -15,7 +15,7 @@ import json
 import os
 import re
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 SUPABASE_URL = "https://vxthhdcyttrzbqwequhn.supabase.co"
 SUPABASE_ANON_KEY = os.environ.get(
@@ -66,6 +66,15 @@ def fmt_data(plan):
 
 def fmt_krw(usd, rate):
     return "₩" + format(round(usd * rate), ",d")
+
+
+def fmt_gb(plan):
+    if plan.get("is_unlimited"):
+        return "무제한"
+    gb = plan.get("data_gb")
+    if gb is None:
+        return "데이터"
+    return (str(int(gb)) if float(gb) == int(gb) else str(gb)) + "GB"
 
 
 def fmt_usd(usd):
@@ -234,6 +243,64 @@ def main():
         txt = re.sub(r"[\d,]+개 이상", label + "개 이상", txt)
         txt = re.sub(r"[\d,]+개\+", label + "개+", txt)
         open(fp, "w").write(txt)
+
+    # --- /compare/ 정적 표 재생성 (일본 상위 10개 + 다른 목적지 최저가, 2026-12-22 추가) ---
+    # 이 섹션이 2026-12-19 값으로 고정돼 홈 최저가와 어긋났던 문제의 재발 방지.
+    jp_rows, _ = get_json(
+        SUPABASE_URL
+        + "/rest/v1/esim_plans?country_code=eq.JP"
+        + "&order=price_usd.asc&limit=10&select=provider,plan_name,data_gb,is_unlimited,validity_days,price_usd",
+        headers,
+    )
+    assert len(jp_rows) == 10, "일본 상위 10개 조회 실패"
+    kst_today = (datetime.now(timezone.utc) + timedelta(hours=9)).strftime("%Y-%m-%d")
+    rows_html = []
+    for plan in jp_rows:
+        days = f'{plan["validity_days"]}일' if plan.get("validity_days") else "-"
+        rows_html.append(
+            "<tr><td>" + html.escape(PROVIDERS.get(plan["provider"], plan["provider"])) + "</td>"
+            "<td>" + html.escape(plan.get("plan_name") or fmt_gb(plan)) + "</td>"
+            "<td>" + html.escape(fmt_gb(plan)) + "</td>"
+            "<td>" + html.escape(days) + "</td>"
+            "<td>" + fmt_krw(plan["price_usd"], rate) + "</td></tr>"
+        )
+    dest_items = []
+    for code in ("US", "TH", "VN", "SG", "CN", "AU", "CA", "GB", "ID", "MY", "KR"):
+        d = by_code[code]
+        plan = d["plan"]
+        assert plan, code + " 최저가 플랜 없음"
+        days = f'{plan["validity_days"]}일' if plan.get("validity_days") else "-"
+        dest_items.append(
+            f'<li><a href="/countries/{code.lower()}.html">{html.escape(d["ko"])} eSIM</a> '
+            f'최저 {fmt_krw(plan["price_usd"], rate)} '
+            f'({html.escape(PROVIDERS.get(plan["provider"], plan["provider"]))}, '
+            f'{html.escape(fmt_gb(plan))}, {html.escape(days)})</li>'
+        )
+    static_section = (
+        '  <section class="card" aria-labelledby="staticTopTitle" style="padding:20px;margin-top:16px">\n'
+        '    <h2 id="staticTopTitle">일본 eSIM 요금제 가격 상위 10개</h2>\n'
+        f'    <p>{kst_today} 확인 · 환율 1달러 = {rate:,.2f}원 환산 참고 금액입니다. '
+        '위 필터에서 목적지·기간·데이터 조건으로 전체 요금제를 비교할 수 있습니다.</p>\n'
+        '    <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:14px">\n'
+        '      <thead><tr><th style="text-align:left;padding:8px">제공업체</th>'
+        '<th style="text-align:left;padding:8px">요금제</th>'
+        '<th style="text-align:left;padding:8px">데이터</th>'
+        '<th style="text-align:left;padding:8px">기간</th>'
+        '<th style="text-align:left;padding:8px">가격</th></tr></thead>\n'
+        '      <tbody>' + "\n".join(rows_html) + '\n</tbody>\n'
+        '    </table></div>\n'
+        '    <h3>다른 목적지 최저가</h3>\n'
+        '    <ul>' + "\n".join(dest_items) + '\n</ul>\n'
+        '  </section>'
+    )
+    cmp_path = os.path.join(ROOT, "static", "compare", "index.html")
+    cmp_txt = open(cmp_path).read()
+    cmp_txt2, n6 = re.subn(
+        r"(<!-- STATIC:COMPARE:START -->).*?(<!-- STATIC:COMPARE:END -->)",
+        lambda m: m.group(1) + "\n" + static_section + "\n  " + m.group(2),
+        cmp_txt, count=1, flags=re.S)
+    assert n6 == 1, "STATIC:COMPARE 마커를 찾지 못함"
+    open(cmp_path, "w").write(cmp_txt2)
 
     print(f"스냅샷 생성 완료: 환율 {rate} ({fx_date}), 총 {total_count}개 플랜, "
           f"인기 {len(plans_html)}개, 목적지 {len(dests_html)}개")
