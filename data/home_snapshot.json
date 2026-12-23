@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-22T03:33:22.588549+00:00",
-  "fx_rate": 1333.08,
-  "fx_date": "2026-12-22",
-  "total_count": 8752,
+  "generated_at": "2026-12-23T03:33:26.318601+00:00",
+  "fx_rate": 1337.54,
+  "fx_date": "2026-12-23",
+  "total_count": 9255,
   "popular": [
     {
       "country_code": "JP",
@@ -40,7 +40,7 @@
       "country_code": "JP",
       "country_ko": "일본",
       "country_en": "Japan",
-      "count": 92,
+      "count": 113,
       "lowest_price_usd": 2.0
     },
     {
@@ -103,8 +103,8 @@
       "country_code": "CN",
       "country_ko": "중국",
       "country_en": "China",
-      "count": 47,
-      "lowest_price_usd": 3.0
+      "count": 76,
+      "lowest_price_usd": 1.2
     },
     {
       "country_code": "MY",
