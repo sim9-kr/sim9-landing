@@ -571,20 +571,20 @@ var SUPABASE_TABLE = 'esim_plans';
 var FALLBACK_RATE = 1378; /* 환율 API 실패 시 폴백 — 화면에 폴백 사용 중임을 명시함 */
 var FX_API_URL = 'https://api.exchangerate-api.com/v4/latest/USD';
 
-/* ── 목적지: 2026-12-04 실측 상위 12개국 (국가별 요금제 수) ── */
+/* ── 목적지: 상위 12개국 (국가별 요금제 수, 매일 스냅샷 때 fetch_home_snapshot.py가 갱신) ── */
 var COUNTRIES = [
   { code: 'US', name: '미국', count: 94 },
-  { code: 'JP', name: '일본', count: 80 },
-  { code: 'CA', name: '캐나다', count: 80 },
-  { code: 'AU', name: '호주', count: 78 },
-  { code: 'TH', name: '태국', count: 75 },
-  { code: 'KR', name: '한국', count: 74 },
-  { code: 'MY', name: '말레이시아', count: 74 },
-  { code: 'GB', name: '영국', count: 73 },
-  { code: 'ID', name: '인도네시아', count: 73 },
-  { code: 'VN', name: '베트남', count: 72 },
-  { code: 'SG', name: '싱가포르', count: 72 },
-  { code: 'CN', name: '중국', count: 70 }
+  { code: 'JP', name: '일본', count: 113 },
+  { code: 'CA', name: '캐나다', count: 81 },
+  { code: 'AU', name: '호주', count: 87 },
+  { code: 'TH', name: '태국', count: 76 },
+  { code: 'KR', name: '한국', count: 75 },
+  { code: 'MY', name: '말레이시아', count: 86 },
+  { code: 'GB', name: '영국', count: 74 },
+  { code: 'ID', name: '인도네시아', count: 74 },
+  { code: 'VN', name: '베트남', count: 80 },
+  { code: 'SG', name: '싱가포르', count: 73 },
+  { code: 'CN', name: '중국', count: 76 }
 ];
 var DEFAULT_COUNTRY = 'JP';
 
