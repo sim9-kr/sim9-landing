@@ -300,6 +300,18 @@ def main():
         lambda m: m.group(1) + "\n" + static_section + "\n  " + m.group(2),
         cmp_txt, count=1, flags=re.S)
     assert n6 == 1, "STATIC:COMPARE 마커를 찾지 못함"
+
+    # --- /compare/ 목적지 드롭다운 국가별 플랜 수 갱신 (2026-12-25 추가) ---
+    # COUNTRIES count가 2026-12-04 실측값으로 고정돼 홈·국가 페이지(일본 113개)와
+    # 어긋나던 문제의 재발 방지. 드롭다운에 "(80개)"처럼 그대로 보인다.
+    def _count_repl(m):
+        d = by_code.get(m.group(2))
+        assert d is not None and d["count"] is not None, m.group(2) + " 플랜 수 없음"
+        return m.group(1) + str(d["count"]) + m.group(3)
+    cmp_txt2, n7 = re.subn(
+        r"(\{ code: '([A-Z]{2})', name: '[^']+', count: )\d+( \})",
+        _count_repl, cmp_txt2)
+    assert n7 == 12, f"COUNTRIES count 갱신 {n7}건 (12건이어야 함)"
     open(cmp_path, "w").write(cmp_txt2)
 
     print(f"스냅샷 생성 완료: 환율 {rate} ({fx_date}), 총 {total_count}개 플랜, "
