@@ -131,6 +131,14 @@ def main():
         dests.append(d)
         by_code[code] = d
 
+
+    # 국가 페이지 41개국 중 홈 12개국에 없는 30개국의 드롭다운 수 갱신용 조회
+    for code in ("TW","HK","MO","PH","KH","LA","MN","IN","NP","LK","MV","MX","DE","FR","IT","ES","PT","NL","CH","AT","CZ","HU","HR","GR","TR","NZ","GU","AE","QA","EG"):
+        _rows, cr = get_json(
+            SUPABASE_URL + "/rest/v1/esim_plans?country_code=eq." + code
+            + "&limit=1&select=plan_id", headers)
+        by_code[code] = {"code": code, "count": parse_count(cr)}
+
     popular = []
     for code in ("JP", "TH", "VN"):
         d = by_code[code]
@@ -200,7 +208,7 @@ def main():
         '<a class="s9-dest s9-dest--small s9-dest--viewall" href="/compare/">'
         '<span class="s9-dest-body"><span class="s9-dest-code">ALL</span>'
         '<span class="s9-dest-name">모든 목적지 보기</span>'
-        f'<span class="s9-dest-en">12개국 · {(total_count//100*100):,}개 이상 플랜</span>'
+        f'<span class="s9-dest-en">42개국 · {(total_count//100*100):,}개 이상 플랜</span>'
         '<span class="s9-dest-go">가격비교로 이동 →</span></span></a>')
 
     idx_path = os.path.join(ROOT, "content", "_index.md")
@@ -244,7 +252,7 @@ def main():
         txt = re.sub(r"[\d,]+개\+", label + "개+", txt)
         open(fp, "w").write(txt)
 
-    # --- /compare/ 정적 표 재생성 (일본 상위 10개 + 다른 목적지 최저가, 2026-12-22 추가) ---
+    # --- /compare/ 정적 표 재생성 (일본 최저가 10개 + 다른 목적지 최저가, 2026-12-22 추가) ---
     # 이 섹션이 2026-12-19 값으로 고정돼 홈 최저가와 어긋났던 문제의 재발 방지.
     jp_rows, _ = get_json(
         SUPABASE_URL
@@ -252,7 +260,7 @@ def main():
         + "&order=price_usd.asc&limit=10&select=provider,plan_name,data_gb,is_unlimited,validity_days,price_usd",
         headers,
     )
-    assert len(jp_rows) == 10, "일본 상위 10개 조회 실패"
+    assert len(jp_rows) == 10, "일본 최저가 10개 조회 실패"
     kst_today = (datetime.now(timezone.utc) + timedelta(hours=9)).strftime("%Y-%m-%d")
     rows_html = []
     for plan in jp_rows:
@@ -278,7 +286,7 @@ def main():
         )
     static_section = (
         '  <section class="card" aria-labelledby="staticTopTitle" style="padding:20px;margin-top:16px">\n'
-        '    <h2 id="staticTopTitle">일본 eSIM 요금제 가격 상위 10개</h2>\n'
+        '    <h2 id="staticTopTitle">일본 eSIM 요금제 최저가 10개</h2>\n'
         f'    <p>{kst_today} 확인 · 환율 1달러 = {rate:,.2f}원 환산 참고 금액입니다. '
         '위 필터에서 목적지·기간·데이터 조건으로 전체 요금제를 비교할 수 있습니다.</p>\n'
         '    <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:14px">\n'
@@ -311,7 +319,7 @@ def main():
     cmp_txt2, n7 = re.subn(
         r"(\{ code: '([A-Z]{2})', name: '[^']+', count: )\d+( \})",
         _count_repl, cmp_txt2)
-    assert n7 == 12, f"COUNTRIES count 갱신 {n7}건 (12건이어야 함)"
+    assert n7 == 42, f"COUNTRIES count 갱신 {n7}건 (42건이어야 함)"
     open(cmp_path, "w").write(cmp_txt2)
 
     print(f"스냅샷 생성 완료: 환율 {rate} ({fx_date}), 총 {total_count}개 플랜, "
