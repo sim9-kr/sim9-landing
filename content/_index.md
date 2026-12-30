@@ -48,6 +48,9 @@ cascade:
 .s9-suggest button .code { color: #8d8577; font-size: 12px; font-weight: 700; border: 1px solid #d3c9b6; border-radius: 6px; padding: 2px 6px; }
 .s9-search-hint { display: none; margin-top: 8px; font-size: 13px; color: #8c2a18; }
 .s9-search-hint.show { display: block; }
+.s9-promo { margin-top:16px; background:#f6e7e1; border:1px solid #d3c9b6; border-radius:14px; padding:16px 20px; font-size:14.5px; line-height:1.65; color:#57524a; }
+.s9-promo strong { color:#1d1a16; }
+.s9-promo code { font-weight:800; color:#a9341f; background:#fff; border:1px dashed #a9341f; border-radius:6px; padding:1px 8px; letter-spacing:.04em; }
 .s9-noscript { background: #f8eed3; border: 1px solid #e3cf96; border-radius: 10px; padding: 14px 16px; font-size: 14px; color: #8a5d0d; text-align: center; }
 
 .s9-chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
@@ -414,6 +417,7 @@ cascade:
       <!-- SNAPSHOT:PLANS:END -->
     </div>
     <noscript><p class="s9-noscript">요금제 목록을 보려면 JavaScript를 켜주세요. JavaScript 없이 비교하려면 <a href="/compare/">가격비교 페이지</a>도 JavaScript가 필요합니다.</p></noscript>
+    <p class="s9-promo"><strong>MobiMatter 첫 구매 혜택</strong> — 결제할 때 프로모코드 <code>SIM9</code>를 입력하시면 첫 구매 최대 50%·최대 $8 캐시백 크레딧을 받으실 수 있어요. <span>제휴 안내이며, 코드 사용 시 SIM9에 수수료가 지급될 수 있습니다.</span></p>
   </section>
 
   <!-- Destinations (live from Supabase) -->
